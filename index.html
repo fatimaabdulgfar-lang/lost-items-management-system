@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="appName">Lost Items Management System | Najran University</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+  <nav class="site-nav" id="site-nav"></nav>
+  <section class="hero">
+    <div class="container">
+      <p class="brand-kicker" data-i18n="university">Najran University</p>
+      <h1 data-i18n="appName">Lost Items Management System</h1>
+      <p data-i18n="tagline">A campus system for students, staff, and university security to report lost belongings, register found items, search records, and document possible matches.</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="login.html" data-i18n="login">Log In</a>
+        <a class="btn btn-gold" href="register.html" data-i18n="register">Create Account</a>
+      </div>
+    </div>
+  </section>
+  <main class="container">
+    <section class="home-stats" id="home-stats" aria-live="polite">
+      <h2 class="section-title" data-i18n="homeStatsTitle">System statistics</h2>
+      <div class="grid grid-4 public-stat-grid">
+        <article class="card public-stat s-total"><div class="value" id="pstat-total">-</div><div class="label" data-i18n="homeStatTotal">Total reports</div></article>
+        <article class="card public-stat s-returned"><div class="value" id="pstat-returned">-</div><div class="label" data-i18n="homeStatReturned">Returned to owners</div></article>
+        <article class="card public-stat s-found"><div class="value" id="pstat-found">-</div><div class="label" data-i18n="homeStatFound">Found items held by security</div></article>
+        <article class="card public-stat s-match"><div class="value" id="pstat-matching">-</div><div class="label" data-i18n="homeStatMatching">Under search and matching</div></article>
+      </div>
+    </section>
+    <div class="grid grid-3 home-features" style="margin-top: 28px;">
+      <article class="card">
+        <h2 data-i18n="featureLostTitle">Report a lost item</h2>
+        <p data-i18n="featureLostText">Students and staff can record the item name, category, date, location, and optional pictures.</p>
+      </article>
+      <article class="card">
+        <h2 data-i18n="featureFoundTitle">Register found items</h2>
+        <p data-i18n="featureFoundText">University Security documents found property so the campus has one organized record.</p>
+      </article>
+      <article class="card">
+        <h2 data-i18n="featureSearchTitle">Search and match</h2>
+        <p data-i18n="featureSearchText">Users can search by name, category, date, and location. The system stores a simple match score for similar lost and found records.</p>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/ui.js"></script>
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>

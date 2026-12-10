@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="itemFallbackLabel">Item Details | Lost Items Management System</title>
+  <script type="module" crossorigin src="/assets/itemDetails-Cy4Qjtd6.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/convex-client-BHQhmEo2.js">
+  <link rel="modulepreload" crossorigin href="/assets/api-Cmcy4tkD.js">
+  <link rel="modulepreload" crossorigin href="/assets/guard-KGu-CZBg.js">
+  <link rel="stylesheet" crossorigin href="/assets/convex-client-BIAdsMTJ.css">
+  <link rel="stylesheet" crossorigin href="/assets/pages-DwS8uqNO.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+  <nav class="site-nav" id="site-nav"></nav>
+  <main class="container">
+    <div id="page-alert" class="alert hidden"></div>
+    <div class="details-grid">
+      <section class="card">
+        <h1 id="item-title" data-i18n="itemFallbackLabel">Item</h1>
+        <p id="item-status"></p>
+        <p><strong data-i18n="categoryLabelColon">Category:</strong> <span id="item-category"></span></p>
+        <p><strong data-i18n="dateLabelColon">Date:</strong> <span id="item-date"></span></p>
+        <p><strong data-i18n="locationLabelColon">Location:</strong> <span id="item-location"></span></p>
+        <p><strong data-i18n="recordedLabelColon">Recorded:</strong> <span id="item-created"></span></p>
+        <h2 data-i18n="descriptionTitle">Description</h2>
+        <p id="item-description"></p>
+        <div id="gallery" class="gallery"></div>
+      </section>
+      <aside>
+        <div class="card">
+          <h2 data-i18n="reporterTitle">Reporter</h2>
+          <div id="reporter-block" class="hidden">
+            <p><strong data-i18n="nameLabelColon">Name:</strong> <span id="reporter-name"></span></p>
+            <p><strong data-i18n="roleLabelColon">Role:</strong> <span id="reporter-role"></span></p>
+            <p id="reporter-email-row" class="hidden"><strong data-i18n="emailLabelColon">Email:</strong> <span id="reporter-email"></span></p>
+          </div>
+          <p id="reporter-note" class="hidden muted" data-i18n="reporterPrivacyNote">Reporter contact is shown only to Security, Admin, or the owner of this record.</p>
+        </div>
+        <form id="status-form" class="card hidden">
+          <h2 data-i18n="updateStatusTitle">Update status</h2>
+          <p class="hint" data-i18n="updateStatusHint">Physical handover is outside project scope. Status is documentation only.</p>
+          <div class="form-row">
+            <label for="new-status" data-i18n="statusLabel">Status</label>
+            <select id="new-status">
+              <option value="lost">lost</option>
+              <option value="found">found</option>
+              <option value="returned">returned</option>
+            </select>
+          </div>
+          <button class="btn" type="submit" data-i18n="saveStatusBtn">Save status</button>
+        </form>
+      </aside>
+    </div>
+    <section>
+      <h2 data-i18n="matchingInfoTitle">Matching information</h2>
+      <p class="hint" data-i18n="matchingHint">Score is based on category, location, date closeness, and similar words in the title/description.</p>
+      <div id="matches"></div>
+    </section>
+  </main>
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

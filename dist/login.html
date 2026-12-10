@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="loginTitle">Log In | Lost Items Management System</title>
+  <script type="module" crossorigin src="/assets/login-Cm-f9D1d.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/convex-client-BHQhmEo2.js">
+  <link rel="modulepreload" crossorigin href="/assets/api-Cmcy4tkD.js">
+  <link rel="stylesheet" crossorigin href="/assets/convex-client-BIAdsMTJ.css">
+  <link rel="stylesheet" crossorigin href="/assets/auth-Cg0-b7Il.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+  <nav class="site-nav" id="site-nav"></nav>
+  <main class="container auth-shell">
+    <div class="card auth-card">
+      <h1 data-i18n="loginTitle">Log in</h1>
+      <p class="page-lead" data-i18n="loginLead">Use your university email and password.</p>
+      <div id="page-alert" class="alert hidden"></div>
+      <form id="login-form">
+        <div class="form-row">
+          <label for="email" data-i18n="universityEmailLabel">University email</label>
+          <input id="email" type="email" autocomplete="username" required>
+          <p class="hint" id="email-hint"></p>
+        </div>
+        <div class="form-row">
+          <label for="password" data-i18n="passwordLabel">Password</label>
+          <input id="password" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="form-actions">
+          <button class="btn" id="submit-btn" type="submit" data-i18n="login">Log In</button>
+          <a class="btn btn-outline" href="register.html" data-i18n="register">Create Account</a>
+        </div>
+      </form>
+    </div>
+  </main>
+  <footer class="site-footer" id="site-footer"></footer>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

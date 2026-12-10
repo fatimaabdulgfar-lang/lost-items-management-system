@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="reportLostTitle">Report Lost Item | Lost Items Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+  <nav class="site-nav" id="site-nav"></nav>
+  <main class="container">
+    <h1 data-i18n="reportLostTitle">Report lost item</h1>
+    <p class="page-lead"><span data-i18n="reportLostLeadPrefix">Students and staff can document an item lost on campus. Status is saved as</span> <strong data-i18n="statLostWord">lost</strong>.</p>
+    <div id="page-alert" class="alert hidden"></div>
+    <form id="lost-form" class="card">
+      <div class="form-row">
+        <label for="title" data-i18n="itemNameLabel">Item name</label>
+        <input id="title" required data-i18n-placeholder="itemNamePlaceholder" placeholder="Student ID card">
+      </div>
+      <div class="grid grid-2">
+        <div class="form-row">
+          <label for="category" data-i18n="categoryLabel">Category</label>
+          <select id="category" required></select>
+        </div>
+        <div class="form-row">
+          <label for="item-date" data-i18n="dateLostLabel">Date lost</label>
+          <input id="item-date" type="date" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="location-select" data-i18n="locationLabel">Location</label>
+        <select id="location-select" required></select>
+      </div>
+      <div class="form-row">
+        <label for="location-other" data-i18n="otherLocationLabel">If Other, type the place</label>
+        <input id="location-other" data-i18n-placeholder="otherLocationPlaceholder" placeholder="Building or room">
+      </div>
+      <div class="form-row">
+        <label for="description" data-i18n="descriptionLabel">Description</label>
+        <textarea id="description" required data-i18n-placeholder="descriptionPlaceholder" placeholder="Color, brand, identifying marks"></textarea>
+      </div>
+      <div class="form-row">
+        <label for="images" data-i18n="picturesLabel">Pictures (optional, multiple allowed)</label>
+        <input id="images" type="file" accept="image/*" multiple>
+        <p class="hint" id="email-hint"></p>
+      </div>
+      <div class="form-actions">
+        <button class="btn" id="submit-btn" type="submit" data-i18n="submitReportBtn">Submit report</button>
+        <a class="btn btn-outline" href="dashboard.html" data-i18n="cancel">Cancel</a>
+      </div>
+    </form>
+    <div id="after-actions" class="form-actions hidden">
+      <a class="btn" id="view-item" href="search.html" data-i18n="viewItemBtn">View item</a>
+      <a class="btn btn-outline" href="search.html" data-i18n="searchItemsBtn">Search items</a>
+      <a class="btn btn-outline" href="dashboard.html" data-i18n="dashboard">Dashboard</a>
+    </div>
+  </main>
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/ui.js"></script>
+  <script type="module" src="js/report-lost.js"></script>
+</body>
+</html>

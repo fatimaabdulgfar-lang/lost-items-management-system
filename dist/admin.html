@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="administrationTitle">Admin | Lost Items Management System</title>
+  <script type="module" crossorigin src="/assets/admin-DKyEIZSP.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/convex-client-BHQhmEo2.js">
+  <link rel="modulepreload" crossorigin href="/assets/api-Cmcy4tkD.js">
+  <link rel="modulepreload" crossorigin href="/assets/guard-KGu-CZBg.js">
+  <link rel="stylesheet" crossorigin href="/assets/convex-client-BIAdsMTJ.css">
+  <link rel="stylesheet" crossorigin href="/assets/pages-DwS8uqNO.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+  <nav class="site-nav" id="site-nav"></nav>
+
+  <main class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <h1 data-i18n="administrationTitle">Administration</h1>
+      <!-- زر استخراج التقارير بناءً على مخطط الـ Sequence Diagram -->
+      <button id="btn-generate-report" class="btn btn-secondary" data-i18n="generateReportBtn">Generate System Report</button>
+    </div>
+
+    <p class="page-lead" data-i18n="adminLead">Simple user, item, and count reports for university administration.</p>
+    <div id="page-alert" class="alert hidden"></div>
+
+    <!-- كروت الإحصائيات -->
+    <div class="grid grid-4">
+      <article class="card stat-card"><h3 data-i18n="statTotalUsers">Total users</h3><div class="value" id="stat-users">-</div></article>
+      <article class="card stat-card"><h3 data-i18n="statLost">Lost items</h3><div class="value" id="stat-lost">-</div></article>
+      <article class="card stat-card"><h3 data-i18n="statFound">Found items</h3><div class="value" id="stat-found">-</div></article>
+      <article class="card stat-card"><h3 data-i18n="statReturned">Returned items</h3><div class="value" id="stat-returned">-</div></article>
+    </div>
+
+    <!-- قسم إدارة المستخدمين [Manage Users] -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2rem;">
+      <h2 data-i18n="usersSectionTitle">Users</h2>
+      <button id="btn-add-user" class="btn btn-primary" data-i18n="addUserBtn">+ Add New User/Security</button>
+    </div>
+
+    <!-- نموذج إضافة/تعديل مستخدم جديد (مخفي افتراضياً) -->
+    <div id="user-form-card" class="card hidden" style="margin-bottom: 1.5rem;">
+      <h3 id="user-form-title" data-i18n="addNewUserTitle">Add New User</h3>
+      <form id="user-form">
+        <input type="hidden" id="user-id">
+        <div class="form-group">
+          <label for="user-name" data-i18n="fullNameLabel">Full Name</label>
+          <input type="text" id="user-name" required class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="user-email" data-i18n="universityEmailFieldLabel">University Email</label>
+          <input type="email" id="user-email" required class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="user-role" data-i18n="roleFieldLabel">Role</label>
+          <select id="user-role" class="form-control" required>
+            <option value="student" data-i18n="studentOption">Student</option>
+            <option value="staff" data-i18n="staffOption">Staff</option>
+            <option value="security" data-i18n="securityOption">Security (Campus Guard)</option>
+            <option value="admin" data-i18n="adminOption">Admin</option>
+          </select>
+        </div>
+        <div style="margin-top: 1rem; display: flex; gap: 10px;">
+          <button type="submit" class="btn btn-primary" data-i18n="saveUserChangesBtn">Save User Changes</button>
+          <button type="button" id="btn-cancel-user" class="btn btn-secondary" data-i18n="cancel">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="table-wrap card">
+      <table>
+        <thead>
+          <tr><th data-i18n="colName">Name</th><th data-i18n="colEmail">Email</th><th data-i18n="colRole">Role</th><th data-i18n="colCreated">Created</th><th data-i18n="colActions">Actions</th></tr>
+        </thead>
+        <tbody id="users-table"></tbody>
+      </table>
+    </div>
+
+    <!-- قسم إدارة العناصر [Manage Items] -->
+    <h2 data-i18n="itemsSectionTitle">Items</h2>
+    <div class="table-wrap card">
+      <table>
+        <thead>
+          <tr><th data-i18n="colTitle">Title</th><th data-i18n="colCategory">Category</th><th data-i18n="colLocation">Location</th><th data-i18n="colDate">Date</th><th data-i18n="colStatus">Status</th><th data-i18n="colActions">Actions</th></tr>
+        </thead>
+        <tbody id="items-table"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

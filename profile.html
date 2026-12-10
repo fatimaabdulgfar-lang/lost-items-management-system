@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="profile">Profile | Lost Items Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+  <nav class="site-nav" id="site-nav"></nav>
+  <main class="container">
+    <h1 data-i18n="profile">Profile</h1>
+    <div id="page-alert" class="alert hidden"></div>
+    <div class="grid grid-2">
+      <section class="card">
+        <h2 data-i18n="accountInfoTitle">Account information</h2>
+        <p><strong data-i18n="nameLabelColon">Name:</strong> <span id="full-name-view"></span></p>
+        <p><strong data-i18n="emailLabelColon">Email:</strong> <span id="email-view"></span></p>
+        <p><strong data-i18n="roleLabelColon">Role:</strong> <span id="role-view"></span></p>
+        <p><strong data-i18n="createdLabelColon">Created:</strong> <span id="created-view"></span></p>
+        <button class="btn btn-gold" type="button" id="logout-extra" data-i18n="logout">Log Out</button>
+      </section>
+      <form id="profile-form" class="card">
+        <h2 data-i18n="updateNameTitle">Update name</h2>
+        <div class="form-row">
+          <label for="full-name" data-i18n="fullNameLabel">Full name</label>
+          <input id="full-name" required>
+        </div>
+        <button class="btn" type="submit" data-i18n="save">Save</button>
+      </form>
+    </div>
+    <form id="password-form" class="card" style="margin-top: 16px; max-width: 520px;">
+      <h2 data-i18n="changePasswordTitle">Change password</h2>
+      <div class="form-row">
+        <label for="current-password" data-i18n="currentPasswordLabel">Current password</label>
+        <input id="current-password" type="password" autocomplete="current-password" required>
+      </div>
+      <div class="form-row">
+        <label for="new-password" data-i18n="newPasswordLabel">New password</label>
+        <input id="new-password" type="password" autocomplete="new-password" minlength="6" required>
+      </div>
+      <div class="form-row">
+        <label for="confirm-new-password" data-i18n="confirmNewPasswordLabel">Confirm new password</label>
+        <input id="confirm-new-password" type="password" autocomplete="new-password" minlength="6" required>
+      </div>
+      <button class="btn" type="submit" data-i18n="save">Save</button>
+    </form>
+  </main>
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/ui.js"></script>
+  <script type="module" src="js/profile.js"></script>
+</body>
+</html>

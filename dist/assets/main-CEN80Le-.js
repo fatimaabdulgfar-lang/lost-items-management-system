@@ -1,0 +1,1 @@
+import{i as e}from"./convex-client-BHQhmEo2.js";/* empty css             */document.addEventListener(`DOMContentLoaded`,function(){if(typeof renderPublicLayout==`function`&&renderPublicLayout({active:`home`}),e()){let e=qs(`logged-in-note`);e&&e.classList.remove(`hidden`);let t=qs(`dashboard-link`);t&&t.classList.remove(`hidden`)}});

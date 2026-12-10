@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="searchItemsTitle">Search Items | Lost Items Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+  <nav class="site-nav" id="site-nav"></nav>
+  <main class="container">
+    <h1 data-i18n="searchItemsTitle">Search items</h1>
+    <p class="page-lead" data-i18n="searchLead">Filter by item name, category, date, location, and status.</p>
+    <div id="page-alert" class="alert hidden"></div>
+    <form id="search-form" class="card">
+      <div class="filters">
+        <div class="form-row">
+          <label for="name" data-i18n="itemNameLabel">Item name</label>
+          <input id="name">
+        </div>
+        <div class="form-row">
+          <label for="category" data-i18n="categoryLabel">Category</label>
+          <select id="category"></select>
+        </div>
+        <div class="form-row">
+          <label for="date" data-i18n="dateLabel">Date</label>
+          <input id="date" type="date">
+        </div>
+        <div class="form-row">
+          <label for="location" data-i18n="locationLabel">Location</label>
+          <input id="location" data-i18n-placeholder="locationPlaceholder" placeholder="Library">
+        </div>
+        <div class="form-row">
+          <label for="status" data-i18n="statusLabel">Status</label>
+          <select id="status"></select>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn" type="submit" data-i18n="searchBtn">Search</button>
+        <button class="btn btn-outline" id="reset-btn" type="button" data-i18n="resetBtn">Reset</button>
+      </div>
+    </form>
+    <div id="results"></div>
+  </main>
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/ui.js"></script>
+  <script type="module" src="js/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.welcome-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.action-card { min-height: 140px; }
+.action-card p { color: var(--muted); margin-top: 0; }
