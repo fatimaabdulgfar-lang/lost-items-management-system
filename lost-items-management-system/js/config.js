@@ -6,7 +6,7 @@ var APP_CONFIG = {
   convexUrl: CONVEX_URL,
   allowedEmailDomain: ALLOWED_EMAIL_DOMAIN,
   matchThreshold: 40,
-  maxImagesPerItem: 6,
+  maxImagesPerItem: 4,
   maxImageBytes: 5 * 1024 * 1024
 };
 

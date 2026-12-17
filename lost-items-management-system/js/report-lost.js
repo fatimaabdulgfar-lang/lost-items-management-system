@@ -13,9 +13,26 @@ async function init() {
   const alertBox = qs("page-alert");
   const submitBtn = qs("submit-btn");
 
+  const imagesInput = qs("images");
+  const maxImagesMsg = () =>
+    (TEXT.maxImagesExceeded || "You can attach at most {n} images.").replace(/\{n\}/g, APP_CONFIG.maxImagesPerItem);
+  imagesInput?.addEventListener("change", () => {
+    if (imagesInput.files.length > APP_CONFIG.maxImagesPerItem) {
+      showAlert(alertBox, maxImagesMsg(), "error");
+      imagesInput.value = "";
+    } else {
+      showAlert(alertBox, "");
+    }
+  });
+
   form?.addEventListener("submit", async (e) => {
     e.preventDefault();
     showAlert(alertBox, "");
+
+    if (imagesInput && imagesInput.files.length > APP_CONFIG.maxImagesPerItem) {
+      showAlert(alertBox, maxImagesMsg(), "error");
+      return;
+    }
 
     const itemName = (qs("title")?.value || "").trim();
     const category = qs("category")?.value || "";
@@ -50,7 +67,7 @@ async function init() {
       const fileInput = qs("images");
       if (fileInput && fileInput.files && fileInput.files.length > 0) {
         const storageIds = [];
-        for (const file of Array.from(fileInput.files).slice(0, 5)) {
+        for (const file of Array.from(fileInput.files).slice(0, APP_CONFIG.maxImagesPerItem)) {
           if (file.type && file.type.startsWith("image/")) {
             const uploadUrl = await convex.mutation(api.items.generateUploadUrl, { token: getToken() });
             const postResult = await fetch(uploadUrl, {
