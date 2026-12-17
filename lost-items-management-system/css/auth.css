@@ -1,0 +1,9 @@
+.auth-shell {
+  min-height: calc(100vh - 140px);
+  display: grid;
+  place-items: start center;
+  padding: 32px 0;
+}
+.auth-card { width: min(460px, 100%); }
+.home-features { margin-top: 28px; }
+.home-features .card h2 { font-size: 1.05rem; color: var(--primary-dark); }
