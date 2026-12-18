@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="dashboard">Dashboard | Lost Items Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+  <nav class="site-nav" id="site-nav"></nav>
+  <main class="container">
+    <div class="welcome-bar">
+      <div>
+        <h1><span data-i18n="welcomeText">Welcome,</span> <span id="user-name">...</span></h1>
+        <p class="page-lead"><span data-i18n="roleLabel">Role:</span> <strong id="user-role"></strong></p>
+      </div>
+    </div>
+    <div id="page-alert" class="alert hidden"></div>
+    <div class="grid grid-4">
+      <article class="card stat-card"><h3 data-i18n="statLost">Lost items</h3><div class="value" id="stat-lost">-</div></article>
+      <article class="card stat-card"><h3 data-i18n="statFound">Found items</h3><div class="value" id="stat-found">-</div></article>
+      <article class="card stat-card"><h3 data-i18n="statReturned">Returned items</h3><div class="value" id="stat-returned">-</div></article>
+      <article class="card stat-card"><h3 data-i18n="statMine">My records</h3><div class="value" id="stat-mine">-</div></article>
+    </div>
+    <p class="hint"><span data-i18n="matchesHint">Possible matches visible to you:</span> <strong id="stat-matches">-</strong></p>
+    <section id="notifications-section" style="margin-bottom: 1.5rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2 data-i18n="notificationsTitle">Notifications</h2>
+        <button id="btn-read-all" type="button" class="btn btn-outline btn-sm hidden" data-i18n="markAllReadBtn">Mark all as read</button>
+      </div>
+      <div id="notifications-list" class="card" style="padding: 12px 16px;"></div>
+    </section>
+    <h2 data-i18n="quickActions">Quick actions</h2>
+    <div id="actions-student" class="grid grid-3 hidden">
+      <a class="card action-card" href="report-lost.html"><h3 data-i18n="actionReportLostTitle">Report Lost Item</h3><p data-i18n="actionReportLostText">Record an item you lost on campus.</p></a>
+      <a class="card action-card" href="search.html"><h3 data-i18n="actionSearchTitle">Search Items</h3><p data-i18n="actionSearchStudentText">Filter by name, category, date, or location.</p></a>
+      <a class="card action-card" href="my-reports.html"><h3 data-i18n="actionMyReportsTitle">My Reports</h3><p data-i18n="actionMyReportsText">Review the reports you submitted.</p></a>
+    </div>
+    <div id="actions-security" class="grid grid-3 hidden">
+      <a class="card action-card" href="report-found.html"><h3 data-i18n="actionRegisterFoundTitle">Register Found Item</h3><p data-i18n="actionRegisterFoundText">Document an item received by security.</p></a>
+      <a class="card action-card" href="search.html"><h3 data-i18n="actionSearchTitle">Search Items</h3><p data-i18n="actionSearchSecurityText">Browse lost and found records.</p></a>
+      <a class="card action-card" href="my-reports.html"><h3 data-i18n="actionFoundItemsTitle">Found Items</h3><p data-i18n="actionFoundItemsText">Open records you registered.</p></a>
+    </div>
+    <div id="actions-admin" class="grid grid-3 hidden">
+      <a class="card action-card" href="admin.html"><h3 data-i18n="actionManageUsersTitle">Manage Users</h3><p data-i18n="actionManageUsersText">View accounts and assign roles.</p></a>
+      <a class="card action-card" href="admin.html"><h3 data-i18n="actionManageItemsTitle">Manage Items</h3><p data-i18n="actionManageItemsText">Update status or remove records.</p></a>
+      <a class="card action-card" href="admin.html"><h3 data-i18n="actionStatsTitle">Statistics</h3><p data-i18n="actionStatsText">Simple counts for university reporting.</p></a>
+    </div>
+  </main>
+  <footer class="site-footer" id="site-footer"></footer>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/ui.js"></script>
+<script type="module" src="js/dashboard.js"></script>
+</body>
+</html>
